@@ -1,17 +1,11 @@
-import { test, expect } from '@playwright/test';
+import { test } from '../support/fixtures';
 
-test('add a product to the cart', async ({ page }) => {
-  await page.goto('/catalogue/the-hitchhikers-guide-to-the-galaxy_4/');
+test('add a product to the cart', async ({ productPage }) => {
   
-  // verifier panier vide 
-  await page.getByRole('button', { name: ' Panier' }).click();
-  await expect(page.getByText('Votre panier est vide')).toBeVisible();
+  await productPage.goto('the-hitchhikers-guide-to-the-galaxy_4');
 
-  // ajout au panier
-  await page.getByRole('button', { name: 'Ajouter au panier' }).click();
+  await productPage.expectEmtpyBasket();
+  await productPage.addToBasket();
 
-  // verifier panier mis à jour
-  const banner = page.getByRole('banner');
-  const cartButton = banner.getByRole('button', { name: 'Panier' });
-  await expect(cartButton).toContainText('(1)');
+  await productPage.expectBasketCount(1);
 });
