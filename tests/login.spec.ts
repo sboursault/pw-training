@@ -1,34 +1,18 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../support/fixtures';
 
 test.beforeAll(async () => {
   // register account
 })
 
-test.beforeEach(async ({ page }) => {
-  await page.goto('/accounts/login/');
+test.beforeEach(async ({ loginPage }) => {
+  await loginPage.goto();
 })
 
-test('login success', async ({ page }) => {
+test('login success', async ({ loginPage, homePage }) => {
+  await loginPage.expectLoaded();
 
-  // -> Je ne suis pas connecté - la page de login est affichée
-  await expect(page.getByRole('heading', { name: 'Connexion' })).toBeVisible();
+  await loginPage.login('tom@test.test', 'tom@test.test');
 
-  // Saisir login et mot de passe
-  await page.getByRole('textbox', { name: 'Adresse électronique *' }).fill('tom@test.test');
-  await page.getByRole('textbox', { name: 'Mot de passe *' }).fill('tom@test.test');
-  await page.getByRole('button', { name: 'Connexion' }).click();
-
-  // -> Je suis redirigé vers la page d'accueil
-  await expect(page.getByRole('heading', { name: 'Tous les produits' })).toBeVisible();
-  await expect(page.getByText('Bienvenue')).toBeVisible();
-
-  // -> L'adresse email doit apparaître en haut de la page
-  await expect(page.getByRole('button', { name: ' tom@test.test' })).toBeVisible();
+  await homePage.expectLoggedIn('tom@test.test');
 });
 
-
-
-test('login fail', async ({ page }) => 
-
-  // ...
-});
