@@ -24,4 +24,9 @@ export class HomePage {
     // -> L'adresse email doit apparaître en haut de la page
     await expect(this.page.getByRole('button', { name: ` ${email}` })).toBeVisible();
   }
+
+  async logout(email: string) {
+    await this.page.getByRole('button', { name: ` ${email}` }).click();
+    await this.page.getByRole('link', { name: 'Déconnexion' }).click();
+  }
 }

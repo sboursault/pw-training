@@ -19,11 +19,25 @@ export class ProductPage {
   }
 
   async addToBasket() {
-    await this.page.getByRole("button", { name: "Ajouter au panier" }).click();
+    await this.page
+      .locator("#add_to_basket_form")
+      .getByRole("button", { name: "Ajouter au panier" })
+      .click();
   }
 
   async expectEmtpyBasket() {
     await this.page.getByRole("button", { name: " Panier" }).click();
+    await expect(this.page.getByText("Votre panier est vide")).toBeVisible();
+  }
+
+  async clearBasket() {
+    await this.page.goto("/basket/");
+
+    const removeLinks = this.page.getByRole("link", { name: "Enlever" });
+    while (await removeLinks.count()) {
+      await removeLinks.first().click();
+    }
+
     await expect(this.page.getByText("Votre panier est vide")).toBeVisible();
   }
 
