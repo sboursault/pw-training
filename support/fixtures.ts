@@ -4,6 +4,7 @@ import { ProductPage } from "./pages/ProductPage";
 import { LoginPage } from "./pages/LoginPage";
 import { HomePage } from "./pages/HomePage";
 import { Workflow } from "./workflows/Workflow";
+import { BasketApi } from "./api/BasketApi";
 
 interface CustomFixtures {
 
@@ -11,6 +12,7 @@ interface CustomFixtures {
   loginPage: LoginPage;
   homePage: HomePage;
   workflow: Workflow;
+  basketApi: BasketApi;
 
   // list other custom fixtures here
 }
@@ -28,6 +30,9 @@ const test = base.extend<CustomFixtures>({
   },
   workflow: async ({ loginPage, homePage }, use) => {
     await use(new Workflow(loginPage, homePage));
+  },
+  basketApi: async ({ request }, use) => {
+    await use(new BasketApi(request));
   },
 
   // define other custom fixtures here

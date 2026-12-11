@@ -1,23 +1,22 @@
-import { test } from '../support/fixtures';
+import { test } from "../support/fixtures";
 
-test.describe.configure({ mode: 'serial' });
+test.describe.configure({ mode: "serial" });
 
-const email = 'tom@test.test';
-const password = 'tom@test.test';
-const productSlug = 'the-hitchhikers-guide-to-the-galaxy_4';
-const secondProductSlug = 'snow-crash_1';
+const email = "tom@test.test";
+const password = "tom@test.test";
+const productSlug = "the-hitchhikers-guide-to-the-galaxy_4";
+const secondProductSlug = "snow-crash_1";
 
-test.beforeEach(async ({ loginPage }) => {
-  await loginPage.goto();
+test.beforeEach(async ({ workflow, basketApi }) => {
+  await workflow.login(email, password);
+  await basketApi.clearBasket(email, password);
 });
 
-test('recovers the account basket after logging in again', async ({
+test("recovers the account basket after logging in again", async ({
   workflow,
   homePage,
   productPage,
 }) => {
-  await workflow.login(email, password);
-  await productPage.clearBasket();
   await productPage.goto(productSlug);
   await productPage.addToBasket();
 
@@ -28,13 +27,11 @@ test('recovers the account basket after logging in again', async ({
   await productPage.expectBasketCount(1);
 });
 
-test('merges the guest basket with the account basket after logging in', async ({
+test("merges the guest basket with the account basket after logging in", async ({
   workflow,
   homePage,
   productPage,
 }) => {
-  await workflow.login(email, password);
-  await productPage.clearBasket();
   await productPage.goto(productSlug);
   await productPage.addToBasket();
 
