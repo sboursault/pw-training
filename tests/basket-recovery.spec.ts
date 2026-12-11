@@ -12,12 +12,11 @@ test.beforeEach(async ({ loginPage }) => {
 });
 
 test('recovers the account basket after logging in again', async ({
-  loginPage,
+  workflow,
   homePage,
   productPage,
 }) => {
-  await loginPage.login(email, password);
-  await homePage.expectLoggedIn(email);
+  await workflow.login(email, password);
   await productPage.clearBasket();
   await productPage.goto(productSlug);
   await productPage.addToBasket();
@@ -25,19 +24,16 @@ test('recovers the account basket after logging in again', async ({
   await homePage.logout(email);
   await productPage.expectEmtpyBasket();
 
-  await loginPage.goto();
-  await loginPage.login(email, password);
-  await homePage.expectLoggedIn(email);
+  await workflow.login(email, password);
   await productPage.expectBasketCount(1);
 });
 
 test('merges the guest basket with the account basket after logging in', async ({
-  loginPage,
+  workflow,
   homePage,
   productPage,
 }) => {
-  await loginPage.login(email, password);
-  await homePage.expectLoggedIn(email);
+  await workflow.login(email, password);
   await productPage.clearBasket();
   await productPage.goto(productSlug);
   await productPage.addToBasket();
@@ -48,8 +44,6 @@ test('merges the guest basket with the account basket after logging in', async (
   await productPage.goto(secondProductSlug);
   await productPage.addToBasket();
 
-  await loginPage.goto();
-  await loginPage.login(email, password);
-  await homePage.expectLoggedIn(email);
+  await workflow.login(email, password);
   await productPage.expectBasketCount(2);
 });

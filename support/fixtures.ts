@@ -3,12 +3,14 @@ import { test as base } from "@playwright/test";
 import { ProductPage } from "./pages/ProductPage";
 import { LoginPage } from "./pages/LoginPage";
 import { HomePage } from "./pages/HomePage";
+import { Workflow } from "./workflows/Workflow";
 
 interface CustomFixtures {
 
   productPage: ProductPage;
   loginPage: LoginPage;
   homePage: HomePage;
+  workflow: Workflow;
 
   // list other custom fixtures here
 }
@@ -23,6 +25,9 @@ const test = base.extend<CustomFixtures>({
   },
   homePage: async ({ page }, use) => {
     await use(new HomePage(page));
+  },
+  workflow: async ({ loginPage, homePage }, use) => {
+    await use(new Workflow(loginPage, homePage));
   },
 
   // define other custom fixtures here
