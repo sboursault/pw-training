@@ -14,6 +14,7 @@ test.beforeEach(async ({ workflow, basketApi }) => {
 
 test("recovers the account basket after logging in again", async ({
   workflow,
+  loginPage,
   homePage,
   productPage,
 }) => {
@@ -24,11 +25,13 @@ test("recovers the account basket after logging in again", async ({
   await productPage.expectEmtpyBasket();
 
   await workflow.login(email, password);
+  await loginPage.goto();
   await productPage.expectBasketCount(1);
 });
 
 test("merges the guest basket with the account basket after logging in", async ({
   workflow,
+  loginPage,
   homePage,
   productPage,
 }) => {
@@ -42,5 +45,6 @@ test("merges the guest basket with the account basket after logging in", async (
   await productPage.addToBasket();
 
   await workflow.login(email, password);
+  await loginPage.goto();
   await productPage.expectBasketCount(2);
 });

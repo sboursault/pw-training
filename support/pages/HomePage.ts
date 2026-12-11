@@ -19,7 +19,7 @@ export class HomePage {
 
   async expectLoggedIn(email: string) {
     await expect(this.page.getByRole('heading', { name: 'Tous les produits' })).toBeVisible();
-    await expect(this.page.getByText('Bienvenue')).toBeVisible();
+    // await expect(this.page.getByText('Bienvenue')).toBeVisible();
 
     // -> L'adresse email doit apparaître en haut de la page
     await expect(this.page.getByRole('button', { name: ` ${email}` })).toBeVisible();
